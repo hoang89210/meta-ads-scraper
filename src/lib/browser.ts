@@ -104,6 +104,16 @@ export async function createContext(browser: import('playwright').Browser, proxy
     Object.defineProperty(navigator, 'plugins', { get: () => [1, 2, 3, 4, 5] });
   });
 
+  // Hosted low-RAM containers: skip downloading images/media/fonts (ad data comes
+  // from HTML/GraphQL responses, so results are unaffected). Enable with BLOCK_MEDIA=1.
+  if (process.env.BLOCK_MEDIA === '1') {
+    await context.route('**/*', (route) => {
+      const t = route.request().resourceType();
+      if (t === 'image' || t === 'media' || t === 'font') return route.abort();
+      return route.continue();
+    });
+  }
+
   return context;
 }
 
