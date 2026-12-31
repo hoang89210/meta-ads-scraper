@@ -15,7 +15,8 @@ import type {
   SessionFireOn,
 } from '@/types/ads';
 
-const DB_DIR = path.join(process.cwd(), 'data');
+// DATA_DIR lets hosted deployments point SQLite at a persistent volume (default ./data)
+const DB_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(process.cwd(), 'data');
 const DB_PATH = path.join(DB_DIR, 'ads.db');
 
 let _db: Database.Database | null = null;

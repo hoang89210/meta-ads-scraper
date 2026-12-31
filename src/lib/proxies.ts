@@ -31,7 +31,7 @@ function load(): string[] {
   if (env) out.push(...env.split(',').map((s) => s.trim()).filter(Boolean));
 
   try {
-    const file = path.join(process.cwd(), 'data', 'proxies.txt');
+    const file = path.join(process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(process.cwd(), 'data'), 'proxies.txt');
     if (fs.existsSync(file)) {
       out.push(
         ...fs.readFileSync(file, 'utf8')

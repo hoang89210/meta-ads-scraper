@@ -14,7 +14,8 @@ async function getChromium() {
   return chromiumWithStealth;
 }
 
-const PROFILE_DIR = path.join(process.cwd(), 'data', 'browser-profile');
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(process.cwd(), 'data');
+const PROFILE_DIR = path.join(DATA_DIR, 'browser-profile');
 
 // Every browser we launch is tracked here so we can guarantee teardown — both
 // when a scrape finishes and when the process is shutting down. Without this,
@@ -59,6 +60,12 @@ export async function launchBrowser(headless = true) {
       '--disable-setuid-sandbox',
       '--disable-blink-features=AutomationControlled',
       '--disable-features=IsolateOrigins,site-per-process',
+      // Lean flags for small hosted containers (low RAM, small /dev/shm)
+      '--disable-dev-shm-usage',
+      '--disable-gpu',
+      '--disable-extensions',
+      '--mute-audio',
+      '--renderer-process-limit=1',
     ],
   });
   liveBrowsers.add(browser);
